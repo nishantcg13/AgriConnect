@@ -1,0 +1,25 @@
+@model AdminDashboardViewModel
+
+        <div class="card shadow-sm p-4">
+            <h4>Review Moderation</h4>
+            @foreach (var r in Model.Reviews)
+            {
+                <div class="d-flex justify-content-between align-items-center border-bottom py-2 small">
+                    <div>
+                        <strong>@r.ProductName</strong> — ★ @r.Rating by @r.ConsumerName: @r.Comment
+                    </div>
+                    <form asp-controller="Reviews" asp-action="Moderate" method="post">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="reviewId" value="@r.ReviewId" />
+                        <input type="hidden" name="isVisible" value="@(!r.IsVisible)" />
+                        <button type="submit" class="btn btn-sm @(r.IsVisible ? "btn-outline-warning" : "btn-outline-success")">
+                            @(r.IsVisible ? "Hide" : "Show")
+                        </button>
+                    </form>
+                    <form asp-controller="Reviews" asp-action="Delete" method="post">
+                        <input type="hidden" name="reviewId" value="@r.ReviewId" />
+                        <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                    </form>
+                </div>
+            }
+        </div>
