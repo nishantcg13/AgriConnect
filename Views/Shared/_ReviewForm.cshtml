@@ -1,0 +1,29 @@
+@model (int OrderId, int OrderItemId, ReviewResponseDto? Review)
+
+<form asp-controller="Reviews" asp-action="@(Model.Review == null ? "Create" : "Update")" method="post" class="mt-2 pt-2 border-top row g-2">
+    <input type="hidden" name="orderId" value="@Model.OrderId" />
+    <input type="hidden" name="OrderItemId" value="@Model.OrderItemId" />
+    <input type="hidden" name="reviewId" value="@Model.Review?.ReviewId" />
+    <div class="col-auto">
+        <select name="Rating" class="form-select form-select-sm">
+            @for (var n = 5; n >= 1; n--)
+            {
+                <option value="@n" selected="@(Model.Review?.Rating == n)">@n ★</option>
+            }
+        </select>
+    </div>
+    <div class="col">
+        <input name="Comment" value="@Model.Review?.Comment" class="form-control form-control-sm" placeholder="Write your review..." />
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-outline-success btn-sm">@(Model.Review == null ? "Submit Review" : "Update Review")</button>
+    </div>
+</form>
+@if (Model.Review != null)
+{
+    <form asp-controller="Reviews" asp-action="Delete" method="post" class="mt-1">
+        <input type="hidden" name="orderId" value="@Model.OrderId" />
+        <input type="hidden" name="reviewId" value="@Model.Review.ReviewId" />
+        <button type="submit" class="btn btn-link btn-sm text-danger p-0">Delete my review</button>
+    </form>
+}

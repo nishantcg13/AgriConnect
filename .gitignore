@@ -8,12 +8,17 @@
 bin/
 obj/
 
-# Temporary files
+# Temporary and log files
 *.tmp
 *.log
 
 # IDE
 .vscode/
 
-# Development settings
+# OS files
+Thumbs.db
+.DS_Store
+
+# Development and local settings
 appsettings.Development.json
+appsettings.Local.json

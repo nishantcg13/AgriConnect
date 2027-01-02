@@ -1,0 +1,35 @@
+@model AdminDashboardViewModel
+
+<div class="card shadow-sm p-4 mb-4">
+    <h4>Shipments</h4>
+    @foreach (var o in Model.Orders.Where(x => x.OrderStatus != OrderStatus.Cancelled))
+    {
+        var shipment = Model.Shipments.FirstOrDefault(s => s.OrderId == o.OrderId);
+        <div class="border-bottom py-2 small">
+            <strong>@o.OrderNumber</strong>
+            @if (shipment == null)
+            {
+                <form asp-controller="Shipments" asp-action="Create" method="post" class="d-flex gap-1 mt-1">
+                    <input type="hidden" name="orderId" value="@o.OrderId" />
+                    <input name="carrierName" class="form-control form-control-sm" placeholder="Carrier Name" />
+                    <button type="submit" class="btn btn-outline-secondary btn-sm">Create Shipment</button>
+                </form>
+            }
+            else
+            {
+                <form asp-controller="Shipments" asp-action="Update" method="post" class="d-flex gap-1 mt-1">
+                    <input type="hidden" name="shipmentId" value="@shipment.ShipmentId" />
+                    <input name="CarrierName" value="@shipment.CarrierName" class="form-control form-control-sm" placeholder="Carrier" />
+                    <select name="DeliveryStatus" class="form-select form-select-sm">
+                        @foreach (var status in Enum.GetValues<ShipmentStatus>())
+                        {
+                            <option value="@status" selected="@(shipment.DeliveryStatus == status)">@status</option>
+                        }
+                    </select>
+                    <button type="submit" class="btn btn-outline-success btn-sm">Update</button>
+                </form>
+                <div class="text-muted">Tracking: @shipment.TrackingNumber</div>
+            }
+        </div>
+    }
+</div>

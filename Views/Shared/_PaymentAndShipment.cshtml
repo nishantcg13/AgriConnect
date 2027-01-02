@@ -1,0 +1,48 @@
+@model OrderDetailsViewModel
+@{
+    var o = Model.Order;
+}
+        <div class="card shadow-sm p-4 mb-3">
+            <h5>Payment (Demo / COD)</h5>
+            <div class="alert alert-warning small">
+                Simulated payment for academic project only. No real card or UPI credentials are collected.
+            </div>
+            @if (o.PaymentStatus != PaymentStatus.Success && o.OrderStatus != OrderStatus.Cancelled)
+            {
+                <div class="d-flex gap-2 mb-3">
+                    <form asp-controller="Payments" asp-action="Pay" method="post" class="flex-grow-1">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="orderId" value="@o.OrderId" />
+                        <input type="hidden" name="simulatedResult" value="@PaymentStatus.Success" />
+                        <button type="submit" class="btn btn-success btn-sm w-100">Simulate Pay Success</button>
+                    </form>
+                    <form asp-controller="Payments" asp-action="Pay" method="post">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="orderId" value="@o.OrderId" />
+                        <input type="hidden" name="simulatedResult" value="@PaymentStatus.Failed" />
+                        <button type="submit" class="btn btn-outline-danger btn-sm">Simulate Fail</button>
+                    </form>
+                </div>
+            }
+            @foreach (var pay in Model.Payments)
+            {
+                <div class="small border-top pt-2 mt-2">
+                    <strong>@pay.PaymentMethod</strong> — @pay.PaymentStatus<br />
+                    Ref: <code>@(pay.TransactionReference ?? "N/A")</code>
+                </div>
+            }
+        </div>
+
+        <div class="card shadow-sm p-4">
+            <h5>Shipment Details</h5>
+            @if (Model.Shipment == null)
+            {
+                <p class="text-muted small mb-0">No shipment created yet.</p>
+            }
+            else
+            {
+                <p class="small mb-1"><strong>Status:</strong> @Model.Shipment.DeliveryStatus</p>
+                <p class="small mb-1"><strong>Tracking:</strong> @Model.Shipment.TrackingNumber</p>
+                <p class="small mb-0"><strong>Carrier:</strong> @(Model.Shipment.CarrierName ?? "-")</p>
+            }
+        </div>
