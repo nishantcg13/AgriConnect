@@ -249,4 +249,4 @@ C:\Users\galan\Desktop\C# .NET PROJECT\AgriConnect\bin\Debug\net10.0\runtimes\os
 C:\Users\galan\Desktop\C# .NET PROJECT\AgriConnect\bin\Debug\net10.0\runtimes\win-arm64\native\msalruntime_arm64.dll
 C:\Users\galan\Desktop\C# .NET PROJECT\AgriConnect\bin\Debug\net10.0\runtimes\win-x64\native\msalruntime.dll
 C:\Users\galan\Desktop\C# .NET PROJECT\AgriConnect\bin\Debug\net10.0\runtimes\win-x86\native\msalruntime_x86.dll
-C:\Users\galan\Desktop\C# .NET PROJECT\AgriConnect\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt
+C:\Users\galan\Desktop\C# .NET PROJECT\AgriConnect\obj\Debug\net10.0\AgriConnect.sourcelink.json
