@@ -1,10 +1,24 @@
+
+# Visual Studio
 .vs/
+*.suo
+*.user
+
+# Build output
 bin/
 obj/
-*.user
-*.suo
+
+# Temporary and log files
+*.tmp
 *.log
+
+# IDE
+.vscode/
+
+# OS files
 Thumbs.db
 .DS_Store
+
+# Development and local settings
 appsettings.Development.json
 appsettings.Local.json
